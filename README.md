@@ -82,7 +82,9 @@ and environment variables.
 }
 ```
 
+- `email`: required, must be a valid email address
 - `crm`: 4 to 6 digits
 - `cep`: 8 digits
+- `uf`: 2 uppercase letters
 - `especialidade`: `ORTOPEDIA`, `CARDIOLOGIA`, `GINECOLOGIA` or `DERMATOLOGIA`
 - `numero` and `complemento` are optional

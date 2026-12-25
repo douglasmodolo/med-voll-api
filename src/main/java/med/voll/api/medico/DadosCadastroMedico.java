@@ -11,6 +11,7 @@ public record DadosCadastroMedico(
         @NotBlank
         String nome,
         @Email
+        @NotBlank
         String email,
         @NotBlank
         String telefone,

@@ -14,6 +14,7 @@ public record DadosEndereco(
         @NotBlank
         String cidade,
         @NotBlank
+        @Pattern(regexp = "[A-Z]{2}")
         String uf,
         String complemento,
         String numero) {
