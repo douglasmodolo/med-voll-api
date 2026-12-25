@@ -1,6 +1,6 @@
 # med-voll-api
 
-REST API for registering doctors, built with Spring Boot. This is a study project based on
+REST API for registering and listing doctors, built with Spring Boot. This is a study project based on
 Alura's course "Spring Boot 3: desenvolva uma API Rest em Java".
 
 ## Stack
@@ -60,6 +60,7 @@ and environment variables.
 | Method | Path       | Description        |
 |--------|------------|--------------------|
 | POST   | `/medicos` | Registers a doctor |
+| GET    | `/medicos` | Lists all doctors  |
 
 ### `POST /medicos`
 
@@ -88,3 +89,18 @@ and environment variables.
 - `uf`: 2 uppercase letters
 - `especialidade`: `ORTOPEDIA`, `CARDIOLOGIA`, `GINECOLOGIA` or `DERMATOLOGIA`
 - `numero` and `complemento` are optional
+
+### `GET /medicos`
+
+Returns the name, email, CRM and specialty of each doctor:
+
+```json
+[
+  {
+    "nome": "Ana Souza",
+    "email": "ana.souza@example.com",
+    "crm": "123456",
+    "especialidade": "CARDIOLOGIA"
+  }
+]
+```
