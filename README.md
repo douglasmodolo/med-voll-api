@@ -60,7 +60,7 @@ and environment variables.
 | Method | Path       | Description        |
 |--------|------------|--------------------|
 | POST   | `/medicos` | Registers a doctor |
-| GET    | `/medicos` | Lists all doctors  |
+| GET    | `/medicos` | Lists doctors, paginated |
 
 ### `POST /medicos`
 
@@ -92,15 +92,31 @@ and environment variables.
 
 ### `GET /medicos`
 
-Returns the name, email, CRM and specialty of each doctor:
+Returns a page with the name, email, CRM and specialty of each doctor.
+
+| Parameter | Default | Description                                        |
+|-----------|---------|----------------------------------------------------|
+| `page`    | `0`     | Page number, starting at 0                         |
+| `size`    | `10`    | Number of doctors per page                         |
+| `sort`    | `nome`  | Sort field and optional direction, e.g. `crm,desc` |
+
+Example: `GET /medicos?page=1&size=5&sort=crm,desc`
+
+Main fields of the response:
 
 ```json
-[
-  {
-    "nome": "Ana Souza",
-    "email": "ana.souza@example.com",
-    "crm": "123456",
-    "especialidade": "CARDIOLOGIA"
-  }
-]
+{
+  "content": [
+    {
+      "nome": "Ana Souza",
+      "email": "ana.souza@example.com",
+      "crm": "123456",
+      "especialidade": "CARDIOLOGIA"
+    }
+  ],
+  "number": 0,
+  "size": 10,
+  "totalElements": 1,
+  "totalPages": 1
+}
 ```
