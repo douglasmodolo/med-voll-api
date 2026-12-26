@@ -41,15 +41,17 @@ public class Medico {
         this.endereco = new Endereco(dados.endereco());
     }
 
-    public void update(@Valid DadosAtualizacaoMedico dados) {
-        if (dados.nome() != null)
+    public void update(DadosAtualizacaoMedico dados) {
+        if (dados.nome() != null) {
             this.nome = dados.nome();
-
-        if (dados.telefone() != null)
+        }
+        if (dados.telefone() != null) {
             this.telefone = dados.telefone();
+        }
+        if (dados.endereco() != null) {
+            this.endereco.update(dados.endereco());
+        }
 
-        if (dados.endereco() != null)
-        this.endereco.update(dados.endereco());
     }
 
     public void excluir() {
