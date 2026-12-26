@@ -1,7 +1,7 @@
 # med-voll-api
 
-REST API for registering and listing doctors, built with Spring Boot. This is a study project based on
-Alura's course "Spring Boot 3: desenvolva uma API Rest em Java".
+REST API for registering, listing and updating doctors, built with Spring Boot. This is a study
+project based on Alura's course "Spring Boot 3: desenvolva uma API Rest em Java".
 
 ## Stack
 
@@ -57,10 +57,11 @@ and environment variables.
 
 ## Endpoints
 
-| Method | Path       | Description        |
-|--------|------------|--------------------|
-| POST   | `/medicos` | Registers a doctor |
-| GET    | `/medicos` | Lists doctors, paginated |
+| Method | Path            | Description              |
+|--------|-----------------|--------------------------|
+| POST   | `/medicos`      | Registers a doctor       |
+| GET    | `/medicos`      | Lists doctors, paginated |
+| PUT    | `/medicos/{id}` | Updates a doctor         |
 
 ### `POST /medicos`
 
@@ -92,7 +93,7 @@ and environment variables.
 
 ### `GET /medicos`
 
-Returns a page with the name, email, CRM and specialty of each doctor.
+Returns a page with the id, name, email, CRM and specialty of each doctor.
 
 | Parameter | Default | Description                                        |
 |-----------|---------|----------------------------------------------------|
@@ -108,6 +109,7 @@ Main fields of the response:
 {
   "content": [
     {
+      "id": 1,
       "nome": "Ana Souza",
       "email": "ana.souza@example.com",
       "crm": "123456",
@@ -120,3 +122,20 @@ Main fields of the response:
   "totalPages": 1
 }
 ```
+
+### `PUT /medicos/{id}`
+
+Updates the name, phone number and address of a doctor. Fields that are not sent keep their
+current value.
+
+```json
+{
+  "id": 1,
+  "telefone": "11988888888",
+  "endereco": {
+    "cidade": "Campinas"
+  }
+}
+```
+
+- `id`: required, must match the id in the URL
