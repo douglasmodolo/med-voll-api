@@ -1,8 +1,8 @@
 # med-voll-api
 
 REST API for registering, listing, updating and deactivating doctors and patients, built with
-Spring Boot. This is a study project based on Alura's course "Spring Boot 3: desenvolva uma API
-Rest em Java".
+Spring Boot. This is a study project based on Alura's courses "Spring Boot 3: desenvolva uma API
+Rest em Java" and "Spring Boot 3: aplique boas práticas e proteja uma API Rest".
 
 ## Stack
 
@@ -62,6 +62,7 @@ and environment variables.
 |--------|-------------------|----------------------------------|
 | POST   | `/medicos`        | Registers a doctor               |
 | GET    | `/medicos`        | Lists active doctors, paginated  |
+| GET    | `/medicos/{id}`   | Returns the details of a doctor  |
 | PUT    | `/medicos/{id}`   | Updates a doctor                 |
 | DELETE | `/medicos/{id}`   | Deactivates a doctor             |
 | POST   | `/pacientes`      | Registers a patient              |
@@ -97,6 +98,9 @@ and environment variables.
 - `especialidade`: `ORTOPEDIA`, `CARDIOLOGIA`, `GINECOLOGIA` or `DERMATOLOGIA`
 - `numero` and `complemento` are optional
 
+Returns `201 Created` with the doctor's details in the body and the URL of the new doctor in the
+`Location` header.
+
 ### `GET /medicos`
 
 Returns a page with the id, name, email, CRM and specialty of each active doctor.
@@ -129,10 +133,15 @@ Main fields of the response:
 }
 ```
 
+### `GET /medicos/{id}`
+
+Returns the id, name, email, CRM, phone number, specialty and address of a doctor, including
+inactive ones.
+
 ### `PUT /medicos/{id}`
 
 Updates the name, phone number and address of a doctor. Fields that are not sent keep their
-current value.
+current value. Returns the updated details.
 
 ```json
 {
@@ -149,7 +158,7 @@ current value.
 ### `DELETE /medicos/{id}`
 
 Marks the doctor as inactive. The record stays in the database but is no longer returned by
-`GET /medicos`.
+`GET /medicos`. Returns `204 No Content`.
 
 ### `POST /pacientes`
 
