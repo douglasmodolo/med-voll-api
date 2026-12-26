@@ -1,7 +1,7 @@
 # med-voll-api
 
-REST API for registering, listing and updating doctors, built with Spring Boot. This is a study
-project based on Alura's course "Spring Boot 3: desenvolva uma API Rest em Java".
+REST API for registering, listing, updating and deactivating doctors, built with Spring Boot. This
+is a study project based on Alura's course "Spring Boot 3: desenvolva uma API Rest em Java".
 
 ## Stack
 
@@ -57,11 +57,12 @@ and environment variables.
 
 ## Endpoints
 
-| Method | Path            | Description              |
-|--------|-----------------|--------------------------|
-| POST   | `/medicos`      | Registers a doctor       |
-| GET    | `/medicos`      | Lists doctors, paginated |
-| PUT    | `/medicos/{id}` | Updates a doctor         |
+| Method | Path            | Description                     |
+|--------|-----------------|---------------------------------|
+| POST   | `/medicos`      | Registers a doctor              |
+| GET    | `/medicos`      | Lists active doctors, paginated |
+| PUT    | `/medicos/{id}` | Updates a doctor                |
+| DELETE | `/medicos/{id}` | Deactivates a doctor            |
 
 ### `POST /medicos`
 
@@ -93,7 +94,7 @@ and environment variables.
 
 ### `GET /medicos`
 
-Returns a page with the id, name, email, CRM and specialty of each doctor.
+Returns a page with the id, name, email, CRM and specialty of each active doctor.
 
 | Parameter | Default | Description                                        |
 |-----------|---------|----------------------------------------------------|
@@ -139,3 +140,8 @@ current value.
 ```
 
 - `id`: required, must match the id in the URL
+
+### `DELETE /medicos/{id}`
+
+Marks the doctor as inactive. The record stays in the database but is no longer returned by
+`GET /medicos`.

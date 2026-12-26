@@ -25,7 +25,7 @@ public class MedicoController {
     @GetMapping
     public Page<DadosListagemMedico> getAll(@PageableDefault(size = 10, sort = {"nome"}) Pageable pageable) {
         return repository
-                .findAll(pageable)
+                .findAllByAtivoTrue(pageable)
                 .map(DadosListagemMedico::new);
     }
 
@@ -37,5 +37,12 @@ public class MedicoController {
 
         var medico = repository.getReferenceById(dados.id());
         medico.update(dados);
+    }
+
+    @DeleteMapping("/{id}")
+    @Transactional
+    public void delete(@PathVariable Long id) {
+        var medico = repository.getReferenceById(id);
+        medico.excluir();
     }
 }
