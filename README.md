@@ -220,3 +220,9 @@ Example of a `400` body:
   }
 ]
 ```
+
+## Technical decisions
+
+- **Doctor details are returned as a DTO, not as the JPA entity.** Returning the entity is not
+  safe, because everything in it could end up in the response. With a DTO, the API controls exactly
+  which fields are returned.
