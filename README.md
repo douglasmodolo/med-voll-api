@@ -1,7 +1,8 @@
 # med-voll-api
 
-REST API for registering, listing, updating and deactivating doctors, built with Spring Boot. This
-is a study project based on Alura's course "Spring Boot 3: desenvolva uma API Rest em Java".
+REST API for registering, listing, updating and deactivating doctors and patients, built with
+Spring Boot. This is a study project based on Alura's course "Spring Boot 3: desenvolva uma API
+Rest em Java".
 
 ## Stack
 
@@ -57,12 +58,16 @@ and environment variables.
 
 ## Endpoints
 
-| Method | Path            | Description                     |
-|--------|-----------------|---------------------------------|
-| POST   | `/medicos`      | Registers a doctor              |
-| GET    | `/medicos`      | Lists active doctors, paginated |
-| PUT    | `/medicos/{id}` | Updates a doctor                |
-| DELETE | `/medicos/{id}` | Deactivates a doctor            |
+| Method | Path              | Description                      |
+|--------|-------------------|----------------------------------|
+| POST   | `/medicos`        | Registers a doctor               |
+| GET    | `/medicos`        | Lists active doctors, paginated  |
+| PUT    | `/medicos/{id}`   | Updates a doctor                 |
+| DELETE | `/medicos/{id}`   | Deactivates a doctor             |
+| POST   | `/pacientes`      | Registers a patient              |
+| GET    | `/pacientes`      | Lists active patients, paginated |
+| PUT    | `/pacientes`      | Updates a patient                |
+| DELETE | `/pacientes/{id}` | Deactivates a patient            |
 
 ### `POST /medicos`
 
@@ -145,3 +150,46 @@ current value.
 
 Marks the doctor as inactive. The record stays in the database but is no longer returned by
 `GET /medicos`.
+
+### `POST /pacientes`
+
+```json
+{
+  "nome": "Carlos Lima",
+  "email": "carlos.lima@example.com",
+  "telefone": "11977777777",
+  "cpf": "123.456.789-00",
+  "endereco": {
+    "logradouro": "Rua Exemplo",
+    "bairro": "Centro",
+    "cep": "01001000",
+    "cidade": "São Paulo",
+    "uf": "SP"
+  }
+}
+```
+
+- `cpf`: digits with punctuation, as in `123.456.789-00`
+- The email and address rules are the same as in `POST /medicos`
+
+### `GET /pacientes`
+
+Returns a page with the id, name, email and CPF of each active patient. It accepts the same
+`page`, `size` and `sort` parameters as `GET /medicos`, with the same defaults.
+
+### `PUT /pacientes`
+
+Updates the name, phone number and address of a patient. The patient is identified by the `id` in
+the body, which is required. Fields that are not sent keep their current value.
+
+```json
+{
+  "id": 1,
+  "telefone": "11966666666"
+}
+```
+
+### `DELETE /pacientes/{id}`
+
+Marks the patient as inactive. The record stays in the database but is no longer returned by
+`GET /pacientes`.
