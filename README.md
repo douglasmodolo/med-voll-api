@@ -202,3 +202,21 @@ the body, which is required. Fields that are not sent keep their current value.
 
 Marks the patient as inactive. The record stays in the database but is no longer returned by
 `GET /pacientes`.
+
+## Error responses
+
+| Status | When                                | Body                           |
+|--------|-------------------------------------|--------------------------------|
+| `400`  | A field in the request is not valid | List of the fields with errors |
+| `404`  | The doctor or patient id is unknown | Empty                          |
+
+Example of a `400` body:
+
+```json
+[
+  {
+    "campo": "email",
+    "mensagem": "must not be blank"
+  }
+]
+```
